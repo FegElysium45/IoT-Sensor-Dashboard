@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IoT Sensor Dashboard</title>
+</head>
+<body>
+    <h1>Sensor Readings</h1>
+    <pre id="output"></pre>
+
+<script>
+async function load() {
+    let resp = await fetch('/data');
+    let data = await resp.json();
+    document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+setInterval(load, 1000);
+</script>
+
+</body>
+</html>
